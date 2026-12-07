@@ -1,0 +1,20 @@
+# NOTE (demo configuration): resource whitelists are intentionally wide open
+# to keep the demo friction-free. Before real production use, tighten them.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: dev-infra
+  namespace: argocd
+spec:
+  description: Dev infrastructure project
+  sourceRepos:
+    - 'https://github.com/DuyDang112/argocd-gitops-hub.git'
+  destinations:
+    - namespace: '*'
+      server: 'https://dangvd-lab.kubernetes.na-west-2.omni.siderolabs.io' # dev cluster (k3d demo — replace with the real API server)
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'

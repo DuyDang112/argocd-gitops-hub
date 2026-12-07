@@ -1,0 +1,20 @@
+# Workload/application project — narrower than the *-infra projects:
+# only Namespace is allowed at cluster scope (needed by CreateNamespace=true).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: staging-apps
+  namespace: argocd
+spec:
+  description: Staging business applications project
+  sourceRepos:
+    - 'https://github.com/DuyDang112/argocd-gitops-spokes.git'
+  destinations:
+    - namespace: '*'
+      server: 'https://k3d-staging-server-0:6443' # staging cluster (k3d demo — replace with the real API server)
+  clusterResourceWhitelist:
+    - group: ''
+      kind: 'Namespace'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
