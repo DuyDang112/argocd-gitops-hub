@@ -13,6 +13,10 @@ Prereqs: `docker`, `k3d`, `kustomize`, `helm`, `kubectl`.
 ## 1 · Clusters
 
 ```bash
+# lable for the nodes: env=hub
+kubectl --context dangvd-lab-local1 \ 
+  label nodes local1-control-planes-fnfsb8 env=hub 
+  
 ./demo/k3d/up.sh                            # hub dev staging production
 ./demo/k3d/up.sh hub                        # Or one at a time
 ./demo/k3d/up.sh dev staging production

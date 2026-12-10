@@ -2,9 +2,8 @@
 # Deploy Argo CD on the hub, link it to Git, then hand over to the root app.
 # Prereqs: the hub cluster exists (./demo/k3d/up.sh hub), kustomize, helm, kubectl.
 set -euo pipefail
-: "${HUB_CONTEXT:?Error: HUB_CONTEXT must be set and non-empty}"
 cd "$(dirname "$0")/../.."
-K=(kubectl --context "$HUB_CONTEXT")
+K="kubectl --context dangvd-lab-local1"
 
 echo "==> 1/3 Install Argo CD (Renders the helm chart via kustomize)"
 RENDER="$(mktemp)"
@@ -45,10 +44,10 @@ $K apply -f root-app-of-apps.yaml
 
 echo
 echo "Watch the chain reaction:"
-echo "    kubectl --context "$HUB_CONTEXT" -n argocd get applications -w"
+echo "    kubectl --context dangvd-lab-local1 -n argocd get applications -w"
 echo "Admin password:"
-echo "    kubectl --context "$HUB_CONTEXT" -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d"
+echo "    kubectl --context dangvd-lab-local1 -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d"
 echo "UI:"
-echo "    kubectl --context "$HUB_CONTEXT" -n argocd port-forward svc/argocd-server 8081:443  ->  https://localhost:8081"
+echo "    kubectl --context dangvd-lab-local1 -n argocd port-forward svc/argocd-server 8081:443  ->  https://localhost:8081"
 echo
 echo "Next: ./demo/k3d/register-spoke.sh"

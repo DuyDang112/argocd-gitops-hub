@@ -17,16 +17,23 @@ ingress-nginx:
 
     allowSnippetAnnotations: true
 
+    # service:
+    #   type: LoadBalancer
+    #   annotations:
+    #     loadbalancer.examplecloud.com/load-balancer-version: "v2"
+    #     service.beta.kubernetes.io/example-load-balancer-internal: "false"
+    #     service.beta.kubernetes.io/example-load-balancer-type: "Starter"
+    #     loadbalancer.examplecloud.com/proxy-protocol: "true"
+    #     loadbalancer.examplecloud.com/node-selector: "env=platform"
+    #     loadbalancer.examplecloud.com/enable-ingress-hostname: "true"
+    #     loadbalancer.examplecloud.com/keep-floatingip: "true"
+
     service:
-      type: LoadBalancer
-      annotations:
-        loadbalancer.examplecloud.com/load-balancer-version: "v2"
-        service.beta.kubernetes.io/example-load-balancer-internal: "false"
-        service.beta.kubernetes.io/example-load-balancer-type: "Starter"
-        loadbalancer.examplecloud.com/proxy-protocol: "true"
-        loadbalancer.examplecloud.com/node-selector: "env=platform"
-        loadbalancer.examplecloud.com/enable-ingress-hostname: "true"
-        loadbalancer.examplecloud.com/keep-floatingip: "true"
+      type: NodePort
+
+    nodePorts:
+      http: 31084
+      https: 30765
 
     config:
       allow-snippet-annotations: "true"
