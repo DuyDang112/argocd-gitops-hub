@@ -1,0 +1,21 @@
+rancher:
+  enabled: true
+
+  # Rancher UI hostname
+  hostname: rancher.lab.com
+
+  # Single-node lab configuration.
+  # Increase to 3 when you have sufficient nodes for HA.
+  replicas: 1
+
+  # Use Kubernetes Ingress.
+  networkExposure:
+    type: ingress
+
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+
+  # Leave empty to generate a random bootstrap password.
+  # Do not commit a plaintext admin password to Git.
+  bootstrapPassword: ""
