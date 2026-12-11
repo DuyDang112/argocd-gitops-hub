@@ -1,21 +1,26 @@
 rancher:
   enabled: true
 
-  # Rancher UI hostname
   hostname: rancher.lab.com
 
-  # Single-node lab configuration.
-  # Increase to 3 when you have sufficient nodes for HA.
   replicas: 1
 
-  # Use Kubernetes Ingress.
+  # HTTP-only setup: TLS is handled outside Rancher.
+  tls: external
+
   networkExposure:
     type: ingress
 
   ingress:
     enabled: true
     ingressClassName: nginx
+    servicePort: 80
 
-  # Leave empty to generate a random bootstrap password.
-  # Do not commit a plaintext admin password to Git.
+    extraAnnotations:
+      nginx.ingress.kubernetes.io/ssl-redirect: "false"
+      nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+
+  service:
+    disableHTTP: false
+
   bootstrapPassword: ""
