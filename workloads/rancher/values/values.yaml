@@ -1,26 +1,26 @@
-rancher:
-  enabled: true
+# rancher:
+#   enabled: true
 
-  hostname: rancher.lab.com
+#   hostname: rancher.lab.com
 
-  replicas: 1
+#   replicas: 1
 
-  # HTTP-only setup: TLS is handled outside Rancher.
-  tls: external
+#   # HTTP-only setup: TLS is handled outside Rancher.
+#   tls: external
 
-  networkExposure:
-    type: ingress
+#   networkExposure:
+#     type: ingress
 
-  ingress:
-    enabled: true
-    ingressClassName: nginx
-    servicePort: 80
+#   ingress:
+#     enabled: true
+#     ingressClassName: nginx
+#     servicePort: 80
 
-    extraAnnotations:
-      nginx.ingress.kubernetes.io/ssl-redirect: "false"
-      nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+#     extraAnnotations:
+#       nginx.ingress.kubernetes.io/ssl-redirect: "false"
+#       nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
 
-  service:
-    disableHTTP: false
+#   service:
+#     disableHTTP: false
 
-  bootstrapPassword: ""
+#   bootstrapPassword: ""
